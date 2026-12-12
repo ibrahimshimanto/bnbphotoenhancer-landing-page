@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BNBBoost · More bookings without cutting your price</title>
+<meta name="description" content="BNBBoost turns the photos you already have into booking-ready shots.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d1426">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="preload" href="img/cabin-before.jpg" as="image">
+<link rel="preload" href="img/cabin-after.jpg" as="image">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="night.css">
+<link rel="stylesheet" href="page.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="nav">
+  <span class="logo"><img src="img/mascot.webp" width="44" height="44" alt=""><img src="img/logo-light.svg" width="124" height="22" alt="BNBBoost"></span>
+  <!-- TODO client: connect the Start now destination -->
+  <button class="btn btn-s" type="button" data-start>Start now</button>
+</header>
+
+<main>
+<section class="hero" id="top" aria-labelledby="h">
+  <div class="stage">
+    <div class="photo" id="photo">
+      <div class="zoom">
+        <img src="img/cabin-after.jpg" alt="A-frame cabin after BNBBoost: lit from inside under a night sky" fetchpriority="high">
+        <img class="orig" src="img/cabin-before.jpg" alt="The same cabin in the original daytime photo">
+        <i class="glow" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <i class="line" aria-hidden="true"></i>
+    <input class="range" id="range" type="range" min="0" max="100" step="0.1" value="0" aria-label="Compare the original photo with the BNBBoost version">
+    <i class="knob" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 8 4 4-4 4M2 12h20M6 8l-4 4 4 4"/></svg></i>
+
+    <span class="tag tag-b" aria-hidden="true">BNBBoost</span>
+    <span class="tag tag-o" aria-hidden="true">Original</span>
+
+    <div class="copy">
+      <h1 id="h">More bookings.<br>Without cutting<br>your price.</h1>
+      <p class="sub">Better light, any season, even guests. All from the photos you already have.</p>
+      <div class="act">
+        <button class="btn btn-l" type="button" data-start>Start now
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <span class="gua">30-day money-back guarantee</span>
+      </div>
+    </div>
+
+    <div class="tgl" role="group" aria-label="Choose which photo to show">
+      <button type="button" data-to="0" aria-pressed="true">Original</button>
+      <button type="button" data-to="100" aria-pressed="false">BNBBoost</button>
+    </div>
+
+    <div class="spill" aria-hidden="true"></div>
+    <ul class="proof">
+      <li><b>Almost 4×</b><span>the booking rate of similar listings</span><small>One host, 7 days in</small></li>
+      <li><b>4 min</b><span>for your whole gallery</span><small>From one listing link</small></li>
+      <li><b>$16/mo</b><span>for every tool</span><small>$197 billed once a year</small></li>
+    </ul>
+    <svg class="flood" aria-hidden="true"><polygon/></svg>
+  </div>
+</section>
+
+<section class="say" aria-labelledby="say-h">
+  <h2 id="say-h">
+    <span class="r"><span class="w">Your</span> <span class="w">place</span></span>
+    <span class="r"><span class="w">is</span> <span class="pic"><img src="img/living-before.jpg" alt=""></span> <span class="w">beautiful.</span></span>
+    <span class="r"><span class="w">Your</span> <span class="w">photos</span></span>
+    <span class="r"><span class="w">should</span> <span class="pic"><img src="img/living-after.jpg" alt=""></span> <span class="w">say</span> <span class="w">so.</span></span>
+  </h2>
+  <div class="say-foot">
+    <p>Your real layout, furniture and finishes, shown in their best light.</p>
+  </div>
+</section>
+<section class="what" id="what" aria-labelledby="what-h">
+  <div class="what-s">
+    <div class="what-c">
+      <h2 id="what-h">Same place.<br>Better light.</h2>
+      <ul class="scenes">
+        <li><button type="button" data-go="0" style="--on:1">Light.</button></li>
+        <li><button type="button" data-go="1">Guests.</button></li>
+        <li><button type="button" data-go="2">Seasons.</button></li>
+        <li><button type="button" data-go="4">Angles.</button></li>
+      </ul>
+      <p class="steps">Paste your link. <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Pick the light. <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Done.</p>
+      <div class="big">
+        <div class="lay"><img src="../kit/media/light-after.webp" alt="Hot tub at sunset with two guests, after BNBBoost"></div>
+        <div class="lay"><img src="../kit/media/guests-after.webp" alt="Cabin living room with a family in it, after BNBBoost"></div>
+        <div class="lay"><img src="../kit/media/fall.webp" alt="Treehouse in fall color, after BNBBoost"></div>
+        <div class="lay"><img src="../kit/media/winter.webp" alt="The same treehouse in snow, after BNBBoost"></div>
+        <div class="lay"><img src="../kit/media/angles-after.webp" alt="Cabin by a river seen from above, after BNBBoost"></div>
+        <span class="chip">BNBBoost</span>
+      </div>
+      <div class="small">
+        <div class="lay"><img src="../kit/media/light-before.webp" alt="The original hot tub photo, taken in the dark"></div>
+        <div class="lay"><img src="../kit/media/guests-before.webp" alt="The original living room photo, empty"></div>
+        <div class="lay"><img src="../kit/media/season-before.webp" alt="The original treehouse photo"></div>
+        <div class="lay"><img src="../kit/media/angles-before.webp" alt="The original cabin photo, from the ground"></div>
+        <span class="chip dark">Original</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hosts" id="hosts" aria-labelledby="hosts-h">
+  <h2 id="hosts-h" data-in><span class="ln"><span>New photos.</span></span><span class="ln" style="--i:1"><span>New bookings.</span></span></h2>
+  <!-- TODO client: VSL file. Swap data-vsl for data-video="…mp4" -->
+  <button class="vsl" type="button" data-vsl="../kit/media/guests-after.webp" aria-label="Play the BNBBoost video"><img src="../kit/media/guests-after.webp" alt="" loading="lazy"><span class="play"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a.6.6 0 0 0 .92.5l11.6-7.5a.6.6 0 0 0 0-1L7.92 4A.6.6 0 0 0 7 4.5z"/></svg></span></button>
+  <ul class="clips" data-in>
+    <li class="up"><button type="button" data-video="../kit/media/lana.mp4" data-poster="../kit/media/lana.webp" aria-label="Play Lana’s video"><img src="../kit/media/lana.webp" alt="" loading="lazy"><span class="play"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a.6.6 0 0 0 .92.5l11.6-7.5a.6.6 0 0 0 0-1L7.92 4A.6.6 0 0 0 7 4.5z"/></svg></span></button><p>“As soon as I put up the better pictures, I got 4 bookings within 24 hours.”</p><small>Lana, Airbnb host</small></li>
+    <li class="up" style="--i:1"><button type="button" data-video="../kit/media/michael.mp4" data-poster="../kit/media/michael.webp" aria-label="Play Michael’s video"><img src="../kit/media/michael.webp" alt="" loading="lazy"><span class="play"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a.6.6 0 0 0 .92.5l11.6-7.5a.6.6 0 0 0 0-1L7.92 4A.6.6 0 0 0 7 4.5z"/></svg></span></button><p>“I asked him, why did you book? He goes, I really enjoy the pictures.”</p><small>Michael, Airbnb host</small></li>
+    <li class="up" style="--i:2"><button type="button" data-video="../kit/media/don.mp4" data-poster="../kit/media/don.webp" aria-label="Play Don’s video"><img src="../kit/media/don.webp" alt="" loading="lazy"><span class="play"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a.6.6 0 0 0 .92.5l11.6-7.5a.6.6 0 0 0 0-1L7.92 4A.6.6 0 0 0 7 4.5z"/></svg></span></button><p>“I really honestly feel like we wouldn’t have reservations unless I did BNB Boost.”</p><small>Don, Airbnb host</small></li>
+    <li class="up" style="--i:3"><button type="button" data-video="../kit/media/keith.mp4" data-poster="../kit/media/keith.webp" aria-label="Play Keith’s video"><img src="../kit/media/keith.webp" alt="" loading="lazy"><span class="play"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a.6.6 0 0 0 .92.5l11.6-7.5a.6.6 0 0 0 0-1L7.92 4A.6.6 0 0 0 7 4.5z"/></svg></span></button><p>“It’s amazing how you can put people in places that you can’t get a picture like that!”</p><small>Keith, Airbnb host</small></li>
+  </ul>
+  <div class="results">
+    <div class="res r1" data-in="late">
+      <h3><b><span data-count="7" data-from="1" data-wait="200">7</span>×</b>the page views<br>in one month.</h3><p>One Tempe listing</p>
+      <div class="bars"><div class="bar" style="--h:77"><div class="fill"><b data-count="11" data-wait="200">11</b></div><span>Before</span></div><div class="bar hot" style="--h:360"><div class="fill"><b data-count="77" data-wait="200">77</b></div><span>After</span></div></div>
+    </div>
+    <div class="res r2" data-in="late">
+      <h3><b data-count="46" data-pre="+$" data-wait="200">+$46</b>a night since<br>using BNBBoost.</h3><p>One Carolina listing</p>
+      <div class="bars"><div class="bar" style="--h:265"><div class="fill"><b data-count="123" data-pre="$" data-wait="200">$123</b></div><span>Similar</span></div><div class="bar hot" style="--h:360"><div class="fill"><b data-count="173" data-pre="$" data-wait="200">$173</b></div><span>This one</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="steven" id="steven" aria-labelledby="st-h">
+  <div class="face"><img src="../kit/media/steven.webp" alt="Steven Young, photographer" loading="lazy"></div>
+  <div class="story" data-in>
+    <h2 id="st-h"><span class="ln"><span>He photographed</span></span><span class="ln" style="--i:1"><span>The Ritz-Carlton.</span></span><span class="ln" style="--i:2"><span>Now he’s in your</span></span><span class="ln" style="--i:3"><span>corner.</span></span></h2>
+    <p class="up" style="--i:4">Steven Young is an award-winning hotel photographer and a Superhost. BNBBoost puts his craft into your photos.</p>
+    <div class="turns up" style="--i:5" role="img" aria-label="Steven at work: on cobblestones, in Mongolia, in the snow, on a staircase and in a photobooth">
+      <span><img src="../kit/media/cobblestones.webp" alt=""></span><span><img src="../kit/media/mongolia.webp" alt=""></span><span><img src="../kit/media/snow.webp" alt=""></span>
+    </div>
+    <img class="press up" style="--i:6" src="../kit/media/press.webp" width="1262" height="136" alt="As seen in CBS This Morning, The New York Times, Esquire, NY1, WeddingWire, New York Magazine and Harper’s Bazaar">
+  </div>
+</section>
+
+<section class="price" id="price" aria-labelledby="pr-h">
+  <h2 id="pr-h" data-in><span class="ln"><span>One plan. Every tool.</span></span></h2>
+  <div class="bento" data-in>
+    <div class="plan up">
+      <div class="bill" role="group" aria-label="Billing"><i aria-hidden="true"></i><button type="button" data-bill="year" aria-pressed="true">Yearly</button><button type="button" data-bill="month" aria-pressed="false">Monthly</button></div>
+      <p class="amt" aria-live="polite"><span class="sr">$16 a month</span><span class="roll" aria-hidden="true"><b>$16</b><b>$37</b></span><span class="mo" aria-hidden="true">/mo</span></p>
+      <p class="terms"><span data-when="year">$197 billed once a year.<br>Up to 3 listings. Better titles<br>and descriptions included.</span><span data-when="month" hidden>Pay as you go.<br>Every tool. Better titles<br>and descriptions included.</span></p>
+      <button class="btn btn-w" type="button" data-start>Start now <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="gua">30-day money-back guarantee</p>
+    </div>
+    <div class="tool up" style="--i:1"><img src="../kit/media/light-after.webp" alt="" loading="lazy" style="object-position:50% 73%"><h3>Light</h3></div>
+    <div class="tool up" style="--i:2"><img src="../kit/media/guests-after.webp" alt="" loading="lazy"><h3>Guests</h3></div>
+    <div class="tool up" style="--i:2"><img src="../kit/media/fall.webp" alt="" loading="lazy"><h3>Seasons</h3></div>
+    <div class="tool up" style="--i:3"><img src="../kit/media/angles-after.webp" alt="" loading="lazy"><h3>Angles</h3></div>
+    <dl class="vs up" style="--i:4"><div><dt>One photo shoot</dt><dd>$800–$1,500</dd></div><div><dt>A whole year of BNBBoost</dt><dd>$197</dd></div></dl>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="fq-h">
+  <div class="fq-p" data-in><img src="../kit/media/kitchen.webp" alt="" loading="lazy"><h2 id="fq-h"><span class="ln"><span>Good</span></span><span class="ln" style="--i:1"><span>questions.</span></span></h2></div>
+  <div class="qs">
+    <div class="q open"><h3><button type="button" aria-expanded="true" aria-controls="a1" id="q1">Do I need new photos?<i aria-hidden="true"></i></button></h3><div class="a" id="a1" role="region" aria-labelledby="q1"><p>No. Use the ones on your listing, or take new ones on your phone.</p></div></div>
+    <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">Will it still look like my place?<i aria-hidden="true"></i></button></h3><div class="a" id="a2" role="region" aria-labelledby="q2"><p>Yes. Same layout, same furniture, same finishes.</p></div></div>
+    <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">Are the photos allowed on Airbnb?<i aria-hidden="true"></i></button></h3><div class="a" id="a3" role="region" aria-labelledby="q3"><p>Yes. They meet Airbnb’s standards, or you get your money back.</p></div></div>
+    <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">Is it worth it for one listing?<i aria-hidden="true"></i></button></h3><div class="a" id="a4" role="region" aria-labelledby="q4"><p>One extra booked night at $200 covers the year.</p></div></div>
+    <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">Can I cancel?<i aria-hidden="true"></i></button></h3><div class="a" id="a5" role="region" aria-labelledby="q5"><p>Any time, in one click. You keep every photo you’ve downloaded.</p></div></div>
+  </div>
+</section>
+</main>
+
+<div class="end" id="end">
+  <div class="end-p" aria-hidden="true"><img src="../kit/media/cabin.webp" alt="" loading="lazy"></div>
+  <section aria-labelledby="end-h" data-in>
+    <h2 id="end-h"><span class="ln"><span>Better photos.</span></span><span class="ln" style="--i:1"><span>More bookings.</span></span></h2>
+    <div class="up" style="--i:3"><button class="btn btn-l" type="button" data-start>Start now <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </section>
+  <footer>
+    <span class="logo"><img src="img/mascot.webp" width="32" height="39" alt=""><img src="img/logo-light.svg" width="124" height="22" alt="BNBBoost"></span>
+    <!-- TODO client: connect the footer pages -->
+    <ul><li>Contact</li><li>Help</li><li>Terms</li><li>Privacy</li></ul>
+    <p>© 2026 BNBBoost</p>
+  </footer>
+</div>
+<!-- Prototype only: version switcher -->
+<nav class="dirs" aria-label="Design versions"><a href="../">All</a><a href="../v1/">V1</a><a href="../v1-night/" aria-current="page">A</a><a href="../v1-booked/">B</a></nav>
+<script src="../kit/kit.js"></script>
+<script src="night.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

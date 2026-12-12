@@ -1,0 +1,42 @@
+/* Shared by Version A (v1-night) and Version B (v1-booked).
+   Every size is a multiple of --u: 1px on the 1440 Figma canvas, scaling with the window up to 2560. */
+:root{--night:#18110e;--midnight:#142038;--deep:#0d1426;--ember:#e27c3b;--ember-h:#ee8c4c;--window:#fbac38;--peach:#f6d9c6;--white:#fbf8f4;--shade:#9a4516;
+  --u:min(100vw/1440,1.7778px);--gut:calc((100vw - 1200*var(--u))/2);--out:cubic-bezier(.2,.75,.2,1);--io:cubic-bezier(.6,.02,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--night);font-family:"General Sans",system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,blockquote,dl,dd{margin:0;padding:0;font-weight:inherit;font-size:inherit}
+ul,ol{list-style:none}img,video{display:block}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--window);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* headline lines rise out of a mask. The mask is taller than the line so descenders are never cut. */
+.ln{display:block;overflow:clip;padding:.12em .06em .22em;margin:-.12em -.06em -.22em}
+.ln>span{display:block}
+:is(h1,h2):has(>.ln){display:flex;flex-direction:column}  /* keeps the mask margins from collapsing into each other */
+.js .ln>span{transform:translateY(125%);transition:transform 1s var(--out);transition-delay:calc(var(--i,0)*90ms)}
+.js .in .ln>span,.js .in.ln>span{transform:none}
+.js .up{opacity:0;translate:0 calc(28*var(--u));transition:opacity .7s,translate .9s var(--out);transition-delay:calc(var(--i,0)*90ms)}
+.js .in .up,.js .in.up{opacity:1;translate:none}
+
+/* prototype only: jump between versions */
+.dirs{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:99em;background:rgba(24,17,14,.82);color:var(--white);font-size:13px;font-weight:600;line-height:1;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.dirs a{display:flex;align-items:center;justify-content:center;height:34px;min-width:38px;padding:0 8px;border-radius:99em;color:rgba(251,248,244,.78);transition:color .2s}.dirs a:hover{color:var(--white)}.dirs a[aria-current=page]{background:var(--white);color:var(--night)}
+.still .dirs{display:none}
+@media (max-width:900px){.dirs{left:50%;top:auto;bottom:12px;transform:translateX(-50%);flex-direction:row}}
+
+/* video player */
+.vp{border:0;padding:0;margin:auto;background:none;max-width:none;max-height:none;color:var(--white);overflow:visible}
+.vp::backdrop{background:rgba(13,10,8,.86)}
+.vp[open]{animation:vp .45s var(--out)}
+@keyframes vp{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.vp-f{position:relative;height:min(86vh,900px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000}
+.vp.wide .vp-f{height:auto;width:min(88vw,1200px);aspect-ratio:16/9}
+.vp video,.vp img{width:100%;height:100%;object-fit:cover}
+.vp-note{position:absolute;inset:auto 0 0;padding:90px 32px 30px;font-size:22px;font-weight:600;background:linear-gradient(transparent,rgba(13,10,8,.9))}
+.vp-x{position:absolute;z-index:2;top:14px;right:14px;width:48px;height:48px;border-radius:99px;display:grid;place-items:center;background:rgba(13,10,8,.72);color:var(--white)}
+.vp-x:hover{background:var(--night)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+.still *,.still *::before,.still *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}

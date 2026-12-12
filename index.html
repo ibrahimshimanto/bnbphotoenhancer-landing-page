@@ -18,8 +18,8 @@ a{color:inherit;text-decoration:none}
 .top{display:flex;justify-content:space-between;align-items:center;gap:20px}
 .top img{width:137px;height:34px;padding:6px 12px;box-sizing:content-box;border-radius:999px;background:#f4efe7}
 .tag{font-size:13px;font-weight:500;color:rgba(244,239,231,.55);letter-spacing:.02em}
-.intro{margin:clamp(28px,5vh,64px) 0 clamp(24px,4vh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
-h1{margin:0;font-size:clamp(40px,5.4vw,84px);font-weight:600;line-height:.92;letter-spacing:-.045em;max-width:900px}
+.intro{margin:clamp(24px,4vh,56px) 0 clamp(22px,3.4vh,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+h1{margin:0;font-size:clamp(40px,4.4vw,72px);font-weight:600;line-height:.96;letter-spacing:-.045em}
 h1 em{font-style:normal;color:#f39e66}
 .intro p{margin:0;max-width:380px;font-size:16px;line-height:1.55;color:rgba(244,239,231,.6)}
 .grid{flex:1;display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:20px;min-height:460px}
@@ -40,14 +40,12 @@ h1 em{font-style:normal;color:#f39e66}
 .card p{margin:10px 0 0;max-width:420px;font-size:15px;line-height:1.5;color:rgba(244,239,231,.75)}
 .go{flex:none;width:56px;height:56px;border-radius:999px;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
 .card:hover .go{transform:rotate(-45deg) scale(1.08);background:var(--cta);color:#fff}
-.v2 h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.035em}
-.v3 h2{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.04em}
 .fonts{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
 .fonts span{font-size:12px;padding:5px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:rgba(244,239,231,.8)}
 .sw{display:inline-flex;gap:4px;margin-left:4px;vertical-align:middle}
 .sw i{width:12px;height:12px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .foot{margin-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:rgba(244,239,231,.45)}
-@media (max-width:1100px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:1100px){.intro{flex-wrap:wrap}.grid{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.grid{grid-template-columns:1fr}.card{min-height:420px}}
 @media (prefers-reduced-motion:reduce){.card{animation:none;opacity:1;transform:none}}
 </style>
@@ -57,7 +55,7 @@ h1 em{font-style:normal;color:#f39e66}
   <div class="top"><img src="assets/logo.svg" alt="BNBBoost"><span class="tag">/welcome landing page · design prototype</span></div>
   <div class="intro">
     <h1>Three directions.<br><em>Feel each one in the browser.</em></h1>
-    <p>Each direction is a full working page: drag the photos, try the link field, open the stories. Content is dummy until Steven Young confirms it.</p>
+    <p>V1, and two new versions built on it. Each is a full working page to scroll and click. A and B are designed for a laptop or desktop for now.</p>
   </div>
   <div class="grid" style="--n:3">
     <a class="card v1" href="v1/" style="--i:0">
@@ -66,16 +64,16 @@ h1 em{font-style:normal;color:#f39e66}
         <span class="fonts"><span>General Sans</span><span>Linen · Sage · Sunset <span class="sw"><i style="background:#f4efe7"></i><i style="background:#7c8b74"></i><i style="background:#b8451a"></i></span></span></span></span>
         <span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
     </a>
-    <a class="card v2" href="v2/" style="--i:1">
-      <span class="img"><img src="assets/n/12-2605.jpg" alt="" style="object-position:50% 40%"><img class="orig" src="assets/n/12-2606-full.jpg" alt="" style="object-position:50% 40%"></span><i class="line"></i>
-      <span class="meta"><span><span class="n">V2 · The Proof</span><h2>Every scroll is proof.</h2><p>Split hero with the result, a proof bento and host videos on Espresso. Bricolage and Inter.</p>
-        <span class="fonts"><span>Bricolage + Inter</span><span>Cream · Apricot · Espresso <span class="sw"><i style="background:#f5f1ea"></i><i style="background:#f3d9c3"></i><i style="background:#24180f"></i></span></span></span></span>
+    <a class="card va" href="v1-night/" style="--i:1">
+      <span class="img"><img src="v1-night/img/cabin-after.jpg" alt="" style="object-position:46% 50%"><img class="orig" src="v1-night/img/cabin-before.jpg" alt="" style="object-position:46% 50%"></span><i class="line"></i>
+      <span class="meta"><span><span class="n">Version A</span><h2>The light comes on.</h2><p>V1 taken into the night. A cabin lights up, then its own light carries you into the page.</p>
+        <span class="fonts"><span>General Sans</span><span>Midnight · Ember · Peach <span class="sw"><i style="background:#142038"></i><i style="background:#e27c3b"></i><i style="background:#f6d9c6"></i></span></span></span></span>
         <span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
     </a>
-    <a class="card v3" href="v3/" style="--i:2">
-      <span class="img"><img src="assets/d/15-8602.jpg" alt=""><img class="orig" src="assets/d/15-8604.jpg" alt=""></span><i class="line"></i>
-      <span class="meta"><span><span class="n">D · Boutique Stay</span><h2>Light, like a boutique hotel.</h2><p>Editorial, Casa Momo inspired. A full-bleed light sweep, a staggered room gallery and a magazine founder profile.</p>
-        <span class="fonts"><span>Space Grotesk + Inter</span><span>Cream · Sand · Sunset <span class="sw"><i style="background:#f5f1ea"></i><i style="background:#ede4d8"></i><i style="background:#b8451a"></i></span></span></span></span>
+    <a class="card vb" href="v1-booked/" style="--i:2">
+      <span class="img"><img src="kit/media/room-after.webp" alt="" style="object-position:52% 50%"><img class="orig" src="kit/media/room-before.webp" alt="" style="object-position:52% 50%"></span><i class="line"></i>
+      <span class="meta"><span><span class="n">Version B</span><h2>Booked at first sight.</h2><p>V1 made bold. Real photo prints that land, turn over and fill the screen.</p>
+        <span class="fonts"><span>General Sans</span><span>Ember · Night · Peach <span class="sw"><i style="background:#e27c3b"></i><i style="background:#18110e"></i><i style="background:#f6d9c6"></i></span></span></span></span>
         <span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
     </a>
   </div>
