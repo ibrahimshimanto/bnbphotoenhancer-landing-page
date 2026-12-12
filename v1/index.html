@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BNBBoost · More bookings without cutting your price</title>
-<meta name="description" content="Paste your Airbnb listing link. We fix the light, colour and windows in your cover photo. Nothing is added to the room.">
+<meta name="description" content="We fix the light, colour and windows in your listing photos. Nothing is added to the room.">
 <meta name="theme-color" content="#f4efe7">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
@@ -27,7 +27,7 @@
       <a href="#how">How it works</a>
       <a href="#results">Results</a>
       <a href="#plans">Plans</a>
-      <button class="btn btn-cta nav-cta mag" data-open="try">Enhance 1 photo free</button>
+      <button class="btn btn-cta nav-cta mag" type="button" data-start>Start now</button>
     </nav>
     <button class="nav-menu" data-open-menu aria-haspopup="dialog">Menu</button>
   </div>
@@ -62,23 +62,19 @@
 
     <div class="try-card rv" style="--d:450">
       <div class="tc-intro">
-        <h2 class="tc-title">Try it on your own listing</h2>
+        <h2 class="tc-title">Use the photos you already have</h2>
         <div class="rating">
           <span class="avs"><img src="../assets/n/12-3212.png" alt=""><img src="../assets/n/12-3213.png" alt=""><img src="../assets/n/12-3214.png" alt=""><img src="../assets/n/12-3215.png" alt=""></span>
           <span class="stars" aria-hidden="true"><i data-i="star" data-s="15" data-fill></i><i data-i="star" data-s="15" data-fill></i><i data-i="star" data-s="15" data-fill></i><i data-i="star" data-s="15" data-fill></i><i data-i="star" data-s="15" data-fill></i></span>
           <span class="rt">Rated 5 stars by hosts</span>
         </div>
-        <p class="tc-sub">Paste the link. We fix the light, colour and windows in your cover photo. Nothing is added to the room.</p>
+        <p class="tc-sub">We fix the light, colour and windows in your listing photos. Nothing is added to the room.</p>
       </div>
-      <form class="tc-form" data-try novalidate>
-        <label class="field-label" for="hero-link">Your Airbnb listing link</label>
-        <div class="tf-input"><i data-i="link" data-s="18"></i><input id="hero-link" type="url" inputmode="url" autocomplete="url" placeholder="airbnb.com/rooms/…"></div>
-        <div class="tf-slot"></div>
-        <button class="btn btn-cta tf-btn mag" type="submit"><span>Enhance 1 photo free</span><i data-i="arrow-right" data-s="18"></i></button>
-      </form>
+      <!-- TODO client: connect the Start now destination (every data-start button) -->
+      <button class="btn btn-cta tf-btn mag" type="button" data-start><span>Start now</span><i data-i="arrow-right" data-s="18"></i></button>
       <div class="tc-meta">
         <ul class="reas">
-          <li><i data-i="credit-card" data-s="14"></i>No card needed</li>
+          <li><i data-i="award" data-s="14"></i>30-day guarantee</li>
           <li><i data-i="clock" data-s="14"></i>About a minute</li>
           <li><i data-i="shield-check" data-s="14"></i>Nothing added</li>
         </ul>
@@ -227,12 +223,12 @@
       </div>
       <div class="cta-pair rv" style="--d:200">
         <a href="#plans" class="link-u">See plans</a>
-        <button class="btn btn-cta btn-54 mag" data-open="try"><span>Enhance 1 photo free</span><i data-i="arrow-right" data-s="18"></i></button>
+        <button class="btn btn-cta btn-54 mag" type="button" data-start><span>Start now</span><i data-i="arrow-right" data-s="18"></i></button>
       </div>
     </div>
     <ol class="steps" data-progress="center">
       <li class="timeline" aria-hidden="true"><i class="tl-line"></i><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i></li>
-      <li class="step rv" style="--d:0"><div class="top"><span class="num">1</span><i data-i="link" data-s="26"></i></div><h3>Paste your listing link</h3><p>Copy it from Airbnb. No upload and no account to start.</p></li>
+      <li class="step rv" style="--d:0"><div class="top"><span class="num">1</span><i data-i="link" data-s="26"></i></div><h3>Paste your listing link</h3><p>Copy it from Airbnb. There is nothing to upload.</p></li>
       <li class="step rv" style="--d:140"><div class="top"><span class="num">2</span><i data-i="wand-sparkles" data-s="26"></i></div><h3>We fix the cover photo</h3><p>Light, colour and windows, the way a pro photographer fixes them on a shoot.</p></li>
       <li class="step rv" style="--d:280"><div class="top"><span class="num">3</span><i data-i="download" data-s="26"></i></div><h3>Download and update</h3><p>Swap it on Airbnb in two taps. Keep the original if you prefer.</p></li>
     </ol>
@@ -249,7 +245,7 @@
     <p class="s-who rv"><b>Steven Young</b><span>Founder · Award-winning photographer, STAK Studios · Superhost</span></p>
     <div class="s-actions rv">
       <button class="vchip" data-video data-img="../assets/n/12-2077.jpg" data-title="Why I built BNBBoost" data-sub="Steven Young · Founder"><span class="pl"><i data-i="play" data-s="16"></i></span><b>Watch Steven's story</b><span class="t">0:58</span></button>
-      <button class="try-link" data-open="try"><span>Try it on your listing</span><i data-i="arrow-right" data-s="16"></i></button>
+      <button class="try-link" type="button" data-start><span>Start now</span><i data-i="arrow-right" data-s="16"></i></button>
     </div>
   </div>
 </section>
@@ -262,7 +258,7 @@
     <span class="row"><span class="w">Your</span> <span class="w">photos</span> <span class="w">should</span> <span class="pill p2"><img src="../assets/n/11-1915.jpg" alt="" loading="lazy"></span> <span class="w acc">say</span> <span class="w acc">so.</span></span>
   </h2>
   <p class="chip st-chip rv"><i data-i="shield-check" data-s="16"></i>Nothing is ever added to or removed from the room</p>
-  <button class="st-link link-u rv" data-open="try"><span>Enhance 1 photo free</span><i data-i="arrow-right" data-s="16"></i></button>
+  <button class="st-link link-u rv" type="button" data-start><span>Start now</span><i data-i="arrow-right" data-s="16"></i></button>
 </section>
 
 <!-- Cost comparison -->
@@ -293,7 +289,7 @@
             <li><i data-i="wand-sparkles" data-s="20"></i>Re-run any photo, any time</li>
             <li><i data-i="shield-check" data-s="20"></i>Nothing to schedule, nothing added</li>
           </ul>
-          <button class="btn btn-cta btn-54 full mag" data-open="try"><span>Enhance 1 photo free</span><i data-i="arrow-right" data-s="18"></i></button>
+          <button class="btn btn-cta btn-54 full mag" type="button" data-start><span>Start now</span><i data-i="arrow-right" data-s="18"></i></button>
         </div>
       </div>
       <p class="foot-note">Photographer range based on typical US short-term rental shoots.</p>
@@ -322,27 +318,26 @@
           <div class="top"><h3>Small Boost</h3></div>
           <p class="for">For one listing</p>
           <p class="price"><span class="big" data-m="$17" data-y="$7">$17</span><span class="pm"><span data-m="/month" data-y="/month">/month</span><span data-m="or $84 a year" data-y="billed $84 a year">or $84 a year</span></span></p>
-          <button class="btn btn-ghost btn-56 full" data-open="try" data-h="Small Boost · $17 a month" data-sub="Start with 1 photo free. Pick the plan once you have seen the result."><span>Choose Small Boost</span></button>
+          <button class="btn btn-ghost btn-56 full" type="button" data-start><span>Choose Small Boost</span></button>
           <ul class="feat"><li><i data-i="check" data-s="18"></i>1 listing</li><li><i data-i="check" data-s="18"></i>All accurate fixes</li><li><i data-i="check" data-s="18"></i>Cancel any time</li></ul>
         </article>
         <article class="plan plan-pick sig rv" style="--d:120">
           <div class="top"><h3>Lil Boost</h3><span class="tag">Most hosts pick</span></div>
           <p class="for">For hosts with two places</p>
           <p class="price"><span class="big" data-m="$27" data-y="$11">$27</span><span class="pm"><span data-m="/month" data-y="/month">/month</span><span data-m="or $132 a year" data-y="billed $132 a year">or $132 a year</span></span></p>
-          <button class="btn btn-cta btn-54 full mag" data-open="try" data-h="Lil Boost · $27 a month" data-sub="Start with 1 photo free. Pick the plan once you have seen the result."><span>Choose Lil Boost</span><i data-i="arrow-right" data-s="18"></i></button>
+          <button class="btn btn-cta btn-54 full mag" type="button" data-start><span>Choose Lil Boost</span><i data-i="arrow-right" data-s="18"></i></button>
           <ul class="feat"><li><i data-i="check" data-s="18"></i>2 listings</li><li><i data-i="check" data-s="18"></i>Accurate fixes and extras</li><li><i data-i="check" data-s="18"></i>Cancel any time</li></ul>
         </article>
         <article class="plan rv" style="--d:240">
           <div class="top"><h3>Premium Boost</h3></div>
           <p class="for">For small portfolios</p>
           <p class="price"><span class="big" data-m="$37" data-y="$16">$37</span><span class="pm"><span data-m="/month" data-y="/month">/month</span><span data-m="or $197 a year" data-y="billed $197 a year">or $197 a year</span></span></p>
-          <button class="btn btn-ghost btn-56 full" data-open="try" data-h="Premium Boost · $37 a month" data-sub="Start with 1 photo free. Pick the plan once you have seen the result."><span>Choose Premium Boost</span></button>
+          <button class="btn btn-ghost btn-56 full" type="button" data-start><span>Choose Premium Boost</span></button>
           <ul class="feat"><li><i data-i="check" data-s="18"></i>Up to 3 listings</li><li><i data-i="check" data-s="18"></i>All fixes and extras</li><li><i data-i="check" data-s="18"></i>100 drone-tool credits a month</li></ul>
         </article>
       </div>
       <div class="guar rv">
         <p class="g"><i data-i="shield-check" data-s="20"></i><b>30-day money-back guarantee on every plan</b><a href="#faq" class="terms">Read the terms</a></p>
-        <button class="g2" data-open="try"><span>Not ready? Try 1 photo free</span><i data-i="arrow-right" data-s="16"></i></button>
       </div>
     </div>
   </div>
@@ -354,11 +349,11 @@
     <div class="l">
       <p class="eyebrow rv">Questions</p>
       <h2 class="h2-m split" id="faq-h">Questions hosts ask</h2>
-      <p class="help rv">Still unsure? Write to us at <a href="mailto:hello@bnbboost.ai" class="u">hello@bnbboost.ai</a> or try one photo free first.</p>
+      <p class="help rv">Still unsure? Write to us at <a href="mailto:hello@bnbboost.ai" class="u">hello@bnbboost.ai</a>.</p>
     </div>
     <div class="list" data-single>
       <div class="faq-q open rv"><h3><button aria-expanded="true" aria-controls="fa1"><span>Are the photos allowed on Airbnb?</span><i class="pm-ic" aria-hidden="true"></i></button></h3><div class="a" id="fa1"><div><p>Yes. We only fix light, colour and windows. Nothing is added or removed, so the photo still shows the real room.</p></div></div></div>
-      <div class="faq-q rv" style="--d:60"><h3><button aria-expanded="false" aria-controls="fa2"><span>How much does it cost?</span><i class="pm-ic" aria-hidden="true"></i></button></h3><div class="a" id="fa2"><div><p>Your first photo is free. Plans start at $17 a month for one listing, or $84 a year. Every plan has a 30-day money-back guarantee.</p></div></div></div>
+      <div class="faq-q rv" style="--d:60"><h3><button aria-expanded="false" aria-controls="fa2"><span>How much does it cost?</span><i class="pm-ic" aria-hidden="true"></i></button></h3><div class="a" id="fa2"><div><p>Plans start at $17 a month for one listing, or $84 a year. Every plan has a 30-day money-back guarantee.</p></div></div></div>
       <div class="faq-q rv" style="--d:120"><h3><button aria-expanded="false" aria-controls="fa3"><span>How long does it take?</span><i class="pm-ic" aria-hidden="true"></i></button></h3><div class="a" id="fa3"><div><p>About a minute a photo. Paste the link, we find your cover photo and fix it while you wait.</p></div></div></div>
       <div class="faq-q rv" style="--d:180"><h3><button aria-expanded="false" aria-controls="fa4"><span>Can I cancel any time?</span><i class="pm-ic" aria-hidden="true"></i></button></h3><div class="a" id="fa4"><div><p>Yes. Cancel from your account in two clicks. You keep every photo you have already downloaded.</p></div></div></div>
       <div class="faq-q rv" style="--d:240"><h3><button aria-expanded="false" aria-controls="fa5"><span>What does the guarantee cover?</span><i class="pm-ic" aria-hidden="true"></i></button></h3><div class="a" id="fa5"><div><p>If you are not happy in the first 30 days, write to us and we refund the full amount. No forms, no questions.</p></div></div></div>
@@ -375,17 +370,9 @@
     <figure class="print p3"><img src="../assets/n/12-2296.jpg" alt="" loading="lazy"></figure>
   </div>
   <h2 class="close-h split" id="close-h">Your place is better than your photos.</h2>
-  <p class="close-sub rv">See your cover photo fixed before you pay anything.</p>
-  <form class="field-group rv" data-try novalidate>
-    <label class="field-label" for="close-link">Your Airbnb listing link</label>
-    <div class="link-field">
-      <div class="tf-input"><i data-i="link" data-s="20"></i><input id="close-link" type="url" inputmode="url" autocomplete="url" placeholder="Paste your Airbnb listing link"></div>
-      <button class="btn btn-cta lf-btn" type="submit"><span>Enhance 1 photo free</span></button>
-    </div>
-    <div class="tf-slot"></div>
-    <p class="priv"><i data-i="shield-check" data-s="16"></i><span>We only read your public listing photos. No Airbnb login, nothing posted.</span></p>
-  </form>
-  <p class="close-foot rv">No card needed · 30-day money-back guarantee on every plan</p>
+  <p class="close-sub rv">Same room, better light. Guests will see it too.</p>
+  <button class="btn btn-cta close-btn mag rv" type="button" data-start><span>Start now</span><i data-i="arrow-right" data-s="20"></i></button>
+  <p class="close-foot rv">30-day money-back guarantee on every plan</p>
 </section>
 </main>
 
@@ -400,18 +387,13 @@
 
 <!-- Sticky CTA bar -->
 <div class="sbar" role="region" aria-label="Quick start">
-  <p class="t"><b>1 photo free</b><span>No card needed</span></p>
-  <button class="btn btn-cta mag" data-open="try"><span>Enhance 1 photo free</span></button>
+  <p class="t"><b>Better light, more bookings</b><span>30-day money-back guarantee</span></p>
+  <button class="btn btn-cta mag" type="button" data-start><span>Start now</span></button>
 </div>
 
 <!-- Direction switcher -->
-<nav class="dirs" aria-label="Design directions"><a href="../"><i data-i="layout-grid" data-s="14"></i>Directions</a><a href="../v1/" aria-current="page">V1</a><a href="../v1-night/">A</a><a href="../v1-booked/">B</a></nav>
+<nav class="dirs" aria-label="Design directions"><a href="../"><i data-i="layout-grid" data-s="14"></i>Directions</a><a href="../v1/" aria-current="page">V1</a><a href="../v1-night/">V2</a><a href="../v1-booked/">V3</a></nav>
 
-<!-- Try modal -->
-<div class="modal" id="m-try" role="dialog" aria-modal="true" aria-label="Try BNBBoost on your listing" aria-hidden="true">
-  <div class="modal-bg" data-close></div>
-  <div class="modal-card"><button class="modal-x" data-close aria-label="Close"><i data-i="x" data-s="18"></i></button><div class="try-body"></div></div>
-</div>
 <!-- Video modal -->
 <div class="modal" id="m-video" role="dialog" aria-modal="true" aria-label="Host story" aria-hidden="true">
   <div class="modal-bg" data-close></div>
@@ -424,12 +406,12 @@
   <div class="modal-bg" data-close></div>
   <div class="modal-card"><button class="modal-x" data-close aria-label="Close"><i data-i="x" data-s="18"></i></button>
     <nav class="mm"><a href="#how" data-close>How it works</a><a href="#results" data-close>Results</a><a href="#plans" data-close>Plans</a><a href="#faq" data-close>Questions</a></nav>
-    <button class="btn btn-cta tf-btn" data-close data-open="try"><span>Enhance 1 photo free</span><i data-i="arrow-right" data-s="18"></i></button>
+    <button class="btn btn-cta tf-btn" data-close type="button" data-start><span>Start now</span><i data-i="arrow-right" data-s="18"></i></button>
   </div>
 </div>
 
 <script>
-window.SITE={navOffset:24,result:{enh:'../assets/n/12-2375.jpg',orig:'../assets/n/12-2376-full.jpg',thumbs:['../assets/n/12-3755.jpg','../assets/n/12-3756.jpg','../assets/n/12-3757.jpg','../assets/n/12-3758.jpg']}};
+window.SITE={navOffset:24};
 </script>
 <script src="../shared/icons.js"></script>
 <script src="../shared/app.js"></script>
