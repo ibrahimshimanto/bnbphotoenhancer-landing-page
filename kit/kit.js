@@ -43,7 +43,7 @@ window.Kit=(function(){
     var set=function(v){el.textContent=pre+Math.round(v)+suf};if(RM)return;set(a);
     enter(el.closest('[data-in]')||el,function(){tween(a,b,1500,set,+el.dataset.wait||0)})});
 
-  /* ---- video player: data-video="clip.mp4", or data-vsl="poster.webp" until the client sends the file ---- */
+  /* ---- video player: data-video="clip.mp4" for our own files, data-yt="video id" for YouTube (loads only once clicked) ---- */
   var dlg;
   function player(){dlg=d.createElement('dialog');dlg.className='vp';
     dlg.innerHTML='<div class="vp-f"></div><button class="vp-x" type="button" aria-label="Close video"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
@@ -52,10 +52,10 @@ window.Kit=(function(){
     dlg.addEventListener('close',function(){var v=$('video',dlg);if(v){v.pause();v.removeAttribute('src');v.load()}$('.vp-f',dlg).textContent='';root.style.overflow=''})}
   function open(b){if(!dlg)player();var f=$('.vp-f',dlg),src=b.dataset.video;dlg.classList.toggle('wide',!src);dlg.setAttribute('aria-label',b.getAttribute('aria-label')||'Video');
     if(src){var v=d.createElement('video');v.controls=true;v.playsInline=true;v.poster=b.dataset.poster||'';v.src=src;f.appendChild(v);var pl=v.play();pl&&pl.catch(function(){})}
-    else{ /* TODO client: VSL file. Swap data-vsl for data-video and this note goes away. */
-      f.innerHTML='<img src="'+b.dataset.vsl+'" alt=""><p class="vp-note">The VSL goes here once the file arrives.</p>'}
+    else{var y=d.createElement('iframe');y.title=b.getAttribute('aria-label')||'Video';y.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';y.allowFullscreen=true;y.referrerPolicy='strict-origin-when-cross-origin';
+      y.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.appendChild(y)}
     root.style.overflow='hidden';dlg.showModal()}
-  $$('[data-video],[data-vsl]').forEach(function(b){b.addEventListener('click',function(){open(b)})});
+  $$('[data-video],[data-yt]').forEach(function(b){b.addEventListener('click',function(){open(b)})});
 
   return {RM:RM,STILL:STILL,$:$,$$:$$,cl:cl,sine:sine,seg:seg,track:track,start:start,enter:enter,tween:tween,topOf:top};
 })();

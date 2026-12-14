@@ -32,9 +32,9 @@ button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:poin
 .vp[open]{animation:vp .45s var(--out)}
 @keyframes vp{from{opacity:0;transform:translateY(24px) scale(.97)}}
 .vp-f{position:relative;height:min(86vh,900px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000}
-.vp.wide .vp-f{height:auto;width:min(88vw,1200px);aspect-ratio:16/9}
-.vp video,.vp img{width:100%;height:100%;object-fit:cover}
-.vp-note{position:absolute;inset:auto 0 0;padding:90px 32px 30px;font-size:22px;font-weight:600;background:linear-gradient(transparent,rgba(13,10,8,.9))}
+.vp.wide .vp-f{height:auto;width:min(88vw,1200px,calc((100vh - 152px)*16/9));aspect-ratio:16/9}
+.vp.wide .vp-x{top:-60px;right:0}
+.vp video,.vp iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
 .vp-x{position:absolute;z-index:2;top:14px;right:14px;width:48px;height:48px;border-radius:99px;display:grid;place-items:center;background:rgba(13,10,8,.72);color:var(--white)}
 .vp-x:hover{background:var(--night)}
 
