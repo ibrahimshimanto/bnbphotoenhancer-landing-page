@@ -164,7 +164,7 @@
 
   /* ---- results: room filters, and on phones a one-at-a-time carousel ---- */
   (function(){
-    var grid=$('.grid'),li=$$('li',grid),rooms=$$('.rooms button'),n=$('.ctl b'),pr=$('.prog i'),bt=$$('.ctl button');
+    var grid=$('.grid'),li=$$('li',grid),rooms=$$('.rooms button'),n=$('#results .ctl b'),pr=$('#results .prog i'),bt=$$('#results .ctl button');
     var vis=function(){return li.filter(function(l){return !l.hidden})};
     function where(){var v=vis(),m=1e9,k=0,left=grid.scrollLeft+parseFloat(getComputedStyle(grid).paddingLeft);v.forEach(function(l,i){var q=Math.abs(l.offsetLeft-grid.offsetLeft-left);if(q<m){m=q;k=i}});return k}
     function sync(){var v=vis(),k=where();n.textContent=(k+1)+' / '+v.length;pr.style.width=100/v.length+'%';pr.style.translate=k*100+'%';li.forEach(function(l){l.classList.toggle('cur',l===v[k])});bt[0].disabled=k===0;bt[1].disabled=k===v.length-1}
@@ -176,6 +176,40 @@
       vis().forEach(function(l,i){l.style.setProperty('--i',i%3);l.classList.toggle('last',i===vis().length-1)});grid.scrollLeft=0;grid.classList.remove('swap');void grid.offsetWidth;grid.classList.add('swap');
       if(phone.matches)b.scrollIntoView({inline:'center',block:'nearest',behavior:SM});sync()})});
     addEventListener('resize',sync);vis().pop().classList.add('last');sync();
+  })();
+
+  /* ---- hosts: three videos at a time on a computer, one on a phone ---- */
+  (function(){
+    var row=$('.clips'),li=$$('li',row),n=$('#reviews .ctl b'),pr=$('#reviews .prog i'),bt=$$('#reviews .ctl button'),N=li.length;
+    var pitch=function(){return li[1].offsetLeft-li[0].offsetLeft},per=function(){return phone.matches?1:3};
+    var at=function(){return Math.max(0,Math.min(N-per(),Math.round(row.scrollLeft/pitch())))};
+    function sync(){var k=at(),p=per();n.textContent=(k+1)+(p>1?'–'+(k+p):'')+' / '+N;pr.style.width=100*p/N+'%';pr.style.translate=k/p*100+'%';bt[0].disabled=k===0;bt[1].disabled=k>=N-p}
+    bt.forEach(function(b,i){b.addEventListener('click',function(){var p=per(),k=Math.max(0,Math.min(N-p,at()+(i?p:-p)));row.scrollTo({left:k*pitch(),behavior:SM})})});
+    var r=0;row.addEventListener('scroll',function(){if(!r)r=requestAnimationFrame(function(){r=0;sync()})},{passive:true});
+    addEventListener('resize',sync);sync();
+  })();
+
+  /* ---- emails: a slow row that can be paused, dragged or swiped. With reduced motion it is a plain scrolling row ---- */
+  (function(){
+    var box=$('.notes'),row=$('.row',box),ul=$('ul',row),bt=$('.pause',box),tr=d.createElement('div');if(K.RM||K.STILL)return;
+    tr.className='track';row.appendChild(tr);tr.appendChild(ul);row.classList.add('run');
+    var w=0,x=null,last=0,raf=0,seen=false,stop=false,over=false,drag=null,v=0;
+    function size(){var old=w;w=ul.getBoundingClientRect().width;var need=1+Math.ceil(innerWidth/w);
+      while(tr.children.length<need){var c=ul.cloneNode(true);c.setAttribute('aria-hidden','true');$$('img',c).forEach(function(m){m.loading='eager'});tr.appendChild(c)}
+      var u=w/(phone.matches?1848:2424);x=old?x*w/old:(phone.matches?20:-230)*u;size.u=u;put()}
+    function put(){tr.style.transform='translate3d('+x.toFixed(2)+'px,0,0)'}
+    function wrap(){if(x<=-w)x+=w;if(x>0&&(drag||v>0))x-=w}
+    function f(t){raf=0;var dt=Math.min(50,t-last||16);last=t;
+      if(!drag){if(Math.abs(v)>8){x+=v*dt/1000;v*=Math.pow(.94,dt/16)}else{v=0;if(!stop&&!over)x-=32*size.u*dt/1000}wrap();put()}
+      if(seen&&(drag||v||!(stop||over)))raf=requestAnimationFrame(f)}
+    function go(){if(!raf&&seen){last=0;raf=requestAnimationFrame(f)}}
+    bt.addEventListener('click',function(){stop=!stop;bt.classList.toggle('paused',stop);bt.setAttribute('aria-label',stop?'Play the emails':'Pause the emails');go()});
+    row.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')over=true});row.addEventListener('pointerleave',function(){over=false;go()});
+    row.addEventListener('pointerdown',function(e){if(e.button)return;drag={x:e.clientX,t:e.timeStamp};v=0;row.setPointerCapture(e.pointerId);row.classList.add('drag')});
+    row.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dt=Math.max(1,e.timeStamp-drag.t);x+=dx;v=.6*v+.4*dx/dt*1000;drag={x:e.clientX,t:e.timeStamp};wrap();put()});
+    ['pointerup','pointercancel'].forEach(function(k){row.addEventListener(k,function(e){if(!drag)return;if(e.timeStamp-drag.t>90)v=0;drag=null;row.classList.remove('drag');go()})});
+    size();addEventListener('resize',size);
+    new IntersectionObserver(function(e){seen=e[0].isIntersecting;go()}).observe(row);
   })();
 
   /* ---- chat: each question waits for the one before it, even if the visitor scrolls fast ---- */
