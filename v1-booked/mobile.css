@@ -134,3 +134,6 @@ html:not(.js) .ctl{display:none}
 
 /* Start now between sections */
 .go,.what .go,.hosts .go,.results .go{position:static;display:grid;justify-items:center;gap:calc(12*var(--u));margin:calc(24*var(--u)) 0 0;font-size:max(14px,calc(14*var(--u)));line-height:calc(19*var(--u))}.go .btn-l{width:calc(350*var(--u));height:calc(58*var(--u));font-size:max(14px,calc(19*var(--u)))}.results .go{margin-top:calc(36*var(--u))}.hosts .go{margin-top:calc(44*var(--u))}
+
+/* opening */
+.load .print{scale:.84}:is(.load,.open) .front::before,.load .drop::after{inset:calc(8*var(--u))}

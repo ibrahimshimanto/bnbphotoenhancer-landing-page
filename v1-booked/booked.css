@@ -290,3 +290,16 @@ h1{font-feature-settings:"liga"}
 /* Start now between sections */
 .go{justify-content:center}.ember .btn{background:var(--ember);color:var(--night)}.ember .btn:hover{background:var(--ember-h)}
 .what .go,.hosts .go{position:absolute;left:0;right:0;margin:0}.what .go{top:calc(1036*var(--u))}.hosts .go{top:calc(1806*var(--u))}.results .go{margin-top:calc(-6*var(--u))}
+
+/* opening. .load: print in the middle. .l1: the original shows. .l2: light sweeps in the new photo. .open: everything takes its place */
+.load .bar,.load .dirs,.load .hero :is(h1,.sub,.act,.chg,.proof){opacity:0!important}
+.load .print{visibility:hidden;scale:.62;translate:var(--lx,0) var(--ly,0)}.load.set .print{visibility:visible}
+.js.load .drop{animation:land .55s var(--out) both}@keyframes land{0%{opacity:0;transform:translateY(-16%) rotate(7deg) scale(1.12)}45%{opacity:1}100%{opacity:1;transform:none}}
+.load .front,.open .front{isolation:isolate}:is(.load,.open) .front::before{content:"";position:absolute;z-index:-1;inset:calc(18*var(--u));border-radius:calc(3*var(--u));background:#ead2c1;animation:wait 1s .5s ease-in-out infinite alternate}@keyframes wait{to{background:#f3e2d5}}
+.load .front>*{opacity:0;transition:opacity .28s}.load.l1 .front>*{opacity:1}
+.load.l2 .card:not(.under) .back.off{visibility:visible;animation:develop .56s cubic-bezier(.45,.05,.35,1) both}@keyframes develop{from{clip-path:inset(-4% 100% -10% -4%)}to{clip-path:inset(-4% -10% -10% -4%)}}
+.load .drop::after{content:"";position:absolute;inset:calc(18*var(--u));border-radius:calc(3*var(--u));opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(251,172,56,0),rgba(255,205,120,.9) 55%,rgba(255,244,220,.95) 62%,rgba(251,172,56,0)) no-repeat -60% 0/38% 100%}
+.load.l2 .drop::after{opacity:1;animation:sweep .56s cubic-bezier(.45,.05,.35,1) both}@keyframes sweep{to{background-position:160% 0}}
+.js.open .drop{animation:none}.open .print{transition:translate .85s var(--io),scale .85s var(--io)}
+.open .hero :is(h1,.sub,.act,.proof){animation:rise .7s var(--out) .22s backwards}.open .hero .sub{animation-delay:.3s}.open .hero .act{animation-delay:.36s}.open .hero .proof{animation-delay:.44s}.open .bar,.open .dirs{animation:fadein .5s .3s backwards}
+@keyframes rise{from{opacity:0;translate:0 calc(34*var(--u))}}

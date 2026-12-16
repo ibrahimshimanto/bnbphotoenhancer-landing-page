@@ -1,7 +1,7 @@
 /* Version 3. Needs ../kit/kit.js. */
 (function(){
   var K=window.Kit,$=K.$,$$=K.$$,sine=K.sine,seg=K.seg,d=document;
-  var phone=matchMedia('(max-width:900px)'),SM=K.RM?'auto':'smooth';
+  var root=d.documentElement,phone=matchMedia('(max-width:900px)'),SM=K.RM?'auto':'smooth';
 
   /* ---- hero: the original lands, turns over to the new photo, then is swiped away for the next place.
           On desktop the scroll then grows whichever photo is on top until it fills the window. ---- */
@@ -59,7 +59,22 @@
   else{
     K.track(hero,'pin',draw);var re=function(){print.style.transform='';layout();draw(prog)};addEventListener('resize',re);
     var gone=false,begin=function(){if(gone)return;gone=true;st.classList.add('ready');if(held){reveal();return}later(function(){if(!isNew(top))turn(top,plan)},paused?1e9:1900)};
-    Promise.all($$('img',top).map(function(i){return i.decode().catch(function(){})})).then(begin);setTimeout(begin,3000);
+    if(root.classList.contains('load'))intro();
+    else{Promise.all($$('img',top).map(function(i){return i.decode().catch(function(){})})).then(begin);setTimeout(begin,3000)}
+    /* opening: empty print lands, the original appears, light sweeps it into the new photo, then the same print moves to its place. 2 seconds at most */
+    function intro(){var t0=performance.now(),from=window.introAt||t0,im=$$('img',top),over=false,swept=false;
+      var ok=im.map(function(i){return i.decode().then(function(){return true},function(){return false})});
+      var at=function(ms){return new Promise(function(r){setTimeout(r,Math.max(0,t0+ms-performance.now()))})};
+      var skip=function(){end(swept)},ev=['wheel','touchmove','keydown','scroll'];
+      function end(done){if(over)return;over=true;gone=true;ev.forEach(function(n){removeEventListener(n,skip)});
+        face(top,done);root.classList.remove('load','l1','l2');root.classList.add('open');try{sessionStorage.setItem('intro',1)}catch(e){}
+        st.classList.add('ready');if(held){reveal();return}if(done)plan();else later(function(){if(!isNew(top))turn(top,plan)},paused?1e9:1400)}
+      ev.forEach(function(n){addEventListener(n,skip,{passive:true})});
+      Promise.all([ok[0],at(380)]).then(function(v){if(!over&&v[0])root.classList.add('l1')});
+      Promise.all([ok[0],ok[1],at(680)]).then(function(v){if(over||!v[0]||!v[1]||performance.now()-from>1430)return;
+        root.classList.add('l2');swept=true;setTimeout(function(){end(true)},560)});
+      setTimeout(function(){end(swept)},Math.max(0,from+2000-performance.now()));
+      new MutationObserver(function(m,o){if(!root.classList.contains('load')){o.disconnect();end(false)}}).observe(root,{attributes:true,attributeFilter:['class']})}
     if(window.IntersectionObserver)new IntersectionObserver(function(e){if(!phone.matches)return;hold(!e[0].isIntersecting)},{threshold:.1}).observe(print)}
 
   /* ---- menu ---- */

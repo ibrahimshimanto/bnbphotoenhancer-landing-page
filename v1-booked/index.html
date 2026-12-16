@@ -14,7 +14,13 @@
 <link rel="stylesheet" href="../kit/kit.css">
 <link rel="stylesheet" href="booked.css">
 <link rel="stylesheet" href="mobile.css" media="(max-width:900px)">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(r){r.classList.add('js');
+/* opening: the hero print develops in the middle of the screen. Once per visit, ?intro replays it. Never with reduced motion or a link to a section */
+var q=location.search,seen=0;try{seen=sessionStorage.getItem('intro')}catch(e){}
+if((!seen||/[?&]intro/.test(q))&&!/[?&]still/.test(q)&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('load');window.introAt=performance.now();
+/* slow connection or a script that fails: open the page anyway */
+var open=function(){if(r.classList.contains('load')){r.classList.remove('load','l1','l2');r.classList.add('open')}};
+setTimeout(function(){var i=document.querySelector('.print .card:not(.under) img');if(!i||!i.complete||!i.naturalWidth)open()},1100);setTimeout(open,2100)}})(document.documentElement)</script>
 </head>
 <body>
 <header class="bar" id="bar">
@@ -55,6 +61,8 @@
     <i class="black" aria-hidden="true"></i>
   </div>
 </section>
+<script>(function(r){if(!r.classList.contains('load'))return;var p=document.querySelector('.print'),b=p.getBoundingClientRect();
+p.style.setProperty('--lx',innerWidth/2-b.left-b.width/2+'px');p.style.setProperty('--ly',innerHeight/2-b.top-b.height/2+'px');r.classList.add('set')})(document.documentElement)</script>
 
 <section class="say" aria-labelledby="say-h">
   <div class="cv">
