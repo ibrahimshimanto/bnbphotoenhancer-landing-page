@@ -1,4 +1,5 @@
 {
+  "trailingSlash": true,
   "redirects": [
     { "source": "/v2(/?.*)", "destination": "/v1-night/", "permanent": false },
     { "source": "/v3(/?.*)", "destination": "/v1-booked/", "permanent": false }
