@@ -8,8 +8,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#e27c3b">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
-<link rel="preload" href="../kit/media/room-before.webp" as="image">
-<link rel="preload" href="../kit/media/room-after.webp" as="image">
+<link rel="preload" href="../kit/media/room-before.webp" as="image" media="(min-width:900.1px)">
+<link rel="preload" href="img/h-room-b-m.webp" as="image" media="(max-width:900px)">
+<link rel="preload" href="../kit/media/room-after.webp" as="image" media="(min-width:900.1px)">
+<link rel="preload" href="img/h-room-a-m.webp" as="image" media="(max-width:900px)">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../kit/kit.css">
 <link rel="stylesheet" href="booked.css">
@@ -47,8 +49,8 @@ setTimeout(function(){var i=document.querySelector('.print .card:not(.under) img
         <div class="act"><button class="btn btn-l" type="button" data-start>Start now <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span>30-day money-back guarantee</span></div>
       </div>
       <div class="print" role="group" aria-label="Before and after photos">
-        <div class="card under" aria-hidden="true"><div class="turn"><div class="side front"><img src="img/h-light-b.webp" alt=""><span class="chip">Original</span></div><div class="side back off"><img src="img/h-light-a.webp" alt=""><span class="chip">BNBBoost</span></div></div></div>
-        <div class="card"><div class="drop"><div class="turn"><div class="side front"><img src="../kit/media/room-before.webp" alt="" fetchpriority="high"><span class="chip">Original</span></div><div class="side back off"><img src="../kit/media/room-after.webp" alt=""><span class="chip">BNBBoost</span></div></div></div></div>
+        <div class="card under" aria-hidden="true"><div class="turn"><div class="side front"><picture><source media="(max-width:900px)" srcset="img/h-light-b-m.webp"><img src="img/h-light-b.webp" alt=""></picture><span class="chip">Original</span></div><div class="side back off"><picture><source media="(max-width:900px)" srcset="img/h-light-a-m.webp"><img src="img/h-light-a.webp" alt=""></picture><span class="chip">BNBBoost</span></div></div></div>
+        <div class="card"><div class="drop"><div class="turn"><div class="side front"><picture><source media="(max-width:900px)" srcset="img/h-room-b-m.webp"><img src="../kit/media/room-before.webp" alt="" fetchpriority="high"></picture><span class="chip">Original</span></div><div class="side back off"><picture><source media="(max-width:900px)" srcset="img/h-room-a-m.webp"><img src="../kit/media/room-after.webp" alt=""></picture><span class="chip">BNBBoost</span></div></div></div></div>
         <button class="flip" type="button" aria-label="Turn the photo over to compare"></button>
       </div>
       <div class="chg" role="group" aria-label="Choose a photo"><button class="pause" type="button" aria-label="Pause"><svg class="ic pp" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><g class="i-pause"><rect x="4" y="3" width="4" height="14" rx="1.4"/><rect x="12" y="3" width="4" height="14" rx="1.4"/></g><path class="i-play" d="M5.5 3.6v12.8a.8.8 0 0 0 1.22.68l10.2-6.4a.8.8 0 0 0 0-1.36L6.72 2.92a.8.8 0 0 0-1.22.68z"/></svg></button><b>Guests</b><span class="dots4"><button type="button" aria-label="Guests" aria-current=true></button><button type="button" aria-label="Light"></button><button type="button" aria-label="Seasons"></button><button type="button" aria-label="Angles"></button></span></div>

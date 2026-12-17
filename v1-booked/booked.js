@@ -12,7 +12,9 @@
   var hero=$('.hero'),st=$('.stage'),print=$('.print'),chg=$('.chg'),lab=$('b',chg),dots=$$('.dots4 button'),hp=$('.pause',chg);
   var cards=$$('.card',print),top=cards[1],under=cards[0],cur=0,timer=0,paused=K.RM,held=false,moving=false,queued=-1,prog=0,g={};
   var T=function(c){return $('.turn',c)};
-  function fill(c,i){var p=PAIRS[i],m=$$('img',c);m[0].src=p[1];m[1].src=p[2];m[0].alt=p[3]+', original photo';m[1].alt=p[3]+' after BNBBoost'}
+  /* phones get a lighter copy of each hero photo */
+  function small(u){return 'img/'+u.split('/').pop().replace('room-before','h-room-b').replace('room-after','h-room-a').replace('.webp','-m.webp')}
+  function fill(c,i){var p=PAIRS[i],m=$$('img',c);m.forEach(function(e,k){e.previousElementSibling.srcset=small(p[k+1]);e.src=p[k+1]});m[0].alt=p[3]+', original photo';m[1].alt=p[3]+' after BNBBoost'}
   function face(c,after){c.a=after?180:0;T(c).style.transform='';$('.front',c).classList.toggle('off',after);$('.back',c).classList.toggle('off',!after);c.classList.add('flat')}
   function isNew(c){return Math.round((c.a||0)/180)%2!==0}
   function turn(c,done){
